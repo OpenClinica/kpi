@@ -91,12 +91,42 @@ export default class Modal extends React.Component<ModalProps> {
     }
   }
 
+  // Close on keyup: closing on keydown returns focus to the opener, and the same
+  // Enter keypress then clicks it. Only a keyup that follows a keydown on the
+  // close control counts, so the keyup of the Enter that opened the modal is ignored.
+  closeKeyDown: string | null = null
+
+  onCloseKeyDown = (evt: React.KeyboardEvent<HTMLAnchorElement>) => {
+    if (evt.key === 'Enter' || evt.key === ' ') {
+      evt.preventDefault()
+      // The editor's window Enter handler would otherwise click the control on keydown.
+      evt.stopPropagation()
+      this.closeKeyDown = evt.key
+    }
+  }
+
+  onCloseKeyUp = (evt: React.KeyboardEvent<HTMLAnchorElement>) => {
+    if (evt.key === this.closeKeyDown) {
+      this.closeKeyDown = null
+      this.props.onClose()
+    }
+  }
+
   renderClose() {
     if (this.props.isDuplicated) {
       return <Button type='text' size='l' label={t('DONE')} onClick={this.props.onClose} />
     } else {
       return (
-        <a className='modal__x' type='button' onClick={this.props.onClose}>
+        <a
+          className='modal__x'
+          type='button'
+          role='button'
+          tabIndex={0}
+          aria-label={t('Close')}
+          onClick={this.props.onClose}
+          onKeyDown={this.onCloseKeyDown}
+          onKeyUp={this.onCloseKeyUp}
+        >
           <i className='k-icon k-icon-close' />
         </a>
       )
