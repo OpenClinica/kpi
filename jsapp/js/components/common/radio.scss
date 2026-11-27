@@ -69,7 +69,7 @@
 
   // Idle checked state
   .radio__input:checked {
-    color: colors.$kobo-blue;
+    color: var(--oc-blue-ui-on-grey);
   }
 
   // Disabled state
@@ -97,6 +97,6 @@
 
   // Hover checked state
   .radio__row:hover .radio__input:checked {
-    color: colors.$kobo-mid-blue;
+    color: colors.$kobo-hover-blue;
   }
 }

@@ -54,7 +54,7 @@
 
   .kobo-select__control {
     box-shadow: none;
-    border: 1px solid colors.$kobo-gray-300;
+    border: 1px solid var(--oc-gray-ui-on-grey);
     border-radius: 6px;
     color: colors.$kobo-gray-700;
     background-color: colors.$kobo-white;
@@ -68,7 +68,7 @@
     align-content: center;
 
     &:hover {
-      border-color: colors.$kobo-gray-300;
+      border-color: var(--oc-gray-ui-on-grey);
     }
 
     &.kobo-select__control--is-focused {
@@ -76,11 +76,18 @@
     }
   }
 
+  // `:hover` raises the specificity above the colour the library injects,
+  // so the chevron keeps its contrast on hover too.
+  .kobo-select__dropdown-indicator,
+  .kobo-select__dropdown-indicator:hover {
+    color: var(--oc-gray-ui);
+  }
+
   // React-select focuses a hidden input and sets
   // `outline: 0 !important` on the control, so draw the global focus ring on
   // the container around it instead.
   &:has(.kobo-select__control input:focus-visible) {
-    outline: 2px solid var(--oc-focus, #0070dc);
+    outline: 2px solid var(--oc-focus);
     outline-offset: 2px;
     border-radius: 6px;
   }

@@ -158,7 +158,7 @@
   }
 
   .popover-menu__toggle {
-    background-color: colors.$kobo-blue;
+    background-color: var(--oc-blue-text);
     color: colors.$kobo-white;
     border-radius: 6px;
     width: 100%;
@@ -170,7 +170,7 @@
     letter-spacing: 0.5px;
 
     &:hover {
-      background-color: color.adjust(colors.$kobo-blue, $lightness: -5%);
+      background-color: colors.$kobo-hover-blue;
       color: colors.$kobo-white;
     }
   }

@@ -212,7 +212,7 @@
   select {
     width: 100%;
     background: colors.$kobo-white;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--oc-gray-ui-on-grey);
     border-radius: 4px;
     padding: 5px 10.5px;
     font-size: 13px;
@@ -401,7 +401,7 @@
 }
 
 .card__settings-close {
-  background: colors.$kobo-gray-500;
+  background: var(--oc-gray-ui);
   position: absolute;
   right: 6px;
   top: 6px;
@@ -486,7 +486,7 @@
     .select2-container-multi {
         vertical-align: top;
         display: table-cell;
-        border: 1px solid colors.$kobo-gray-500;
+        border: 1px solid var(--oc-gray-ui-on-grey);
         padding: 2px;
 
         .select2-choices {
@@ -589,7 +589,7 @@
   gap: 6px;
   padding: 10px 6px;
   background: colors.$kobo-white;
-  border: 1px solid colors.$kobo-gray-65;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 4px;
   cursor: pointer;
   text-align: center;
@@ -597,11 +597,11 @@
   transition: border-color 0.15s ease;
 
   &:hover {
-    border-color: colors.$kobo-blue;
+    border-color: var(--oc-blue-ui-on-grey);
   }
 
   &.integer-appearance-card--selected {
-    border: 2px solid colors.$kobo-blue;
+    border: 2px solid var(--oc-blue-ui-on-grey);
     background: #edf4fc;
   }
 }
@@ -636,7 +636,7 @@
   margin-top: 8px;
   padding: 6px 8px;
   font-size: 12px;
-  border: 1px solid colors.$kobo-gray-65;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 3px;
   box-sizing: border-box;
 }

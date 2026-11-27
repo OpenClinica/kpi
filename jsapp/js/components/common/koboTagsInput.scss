@@ -7,7 +7,7 @@ placese. As soon as these are removed, we can simplify this file.
 */
 
 .react-tagsinput {
-  border: 1px solid colors.$kobo-gray-300;
+  border: 1px solid var(--oc-gray-ui);
   border-radius: 8px;
   padding: 8px 8px 4px;
 
