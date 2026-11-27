@@ -110,6 +110,21 @@ class App extends React.Component {
               <UserPilotRouteTracking />
               <ToasterConfig />
 
+              {/* Skip link: the first Tab stop on the page. The router uses the URL
+                  hash, so the link moves focus itself instead of following its href. */}
+              <a
+                className='oc-skip-link'
+                href='#main-content'
+                // The editor's window Enter handler would take the key; let the link activate natively.
+                onKeyDown={(evt) => evt.key === 'Enter' && evt.stopPropagation()}
+                onClick={(evt) => {
+                  evt.preventDefault()
+                  document.getElementById('main-content')?.focus()
+                }}
+              >
+                {t('Skip to main content')}
+              </a>
+
               {this.shouldDisplayMainLayoutElements() && <div className='header-stretch-bg' />}
 
               <bem.PageWrapper m={pageWrapperModifiers} className='mdl-layout mdl-layout--fixed-header'>
@@ -122,7 +137,13 @@ class App extends React.Component {
                   </>
                 )}
 
-                <bem.PageWrapper__content className='mdl-layout__content' m={pageWrapperContentModifiers}>
+                <bem.PageWrapper__content
+                  className='mdl-layout__content'
+                  id='main-content'
+                  role='main'
+                  tabIndex={-1}
+                  m={pageWrapperContentModifiers}
+                >
                   {this.shouldDisplayMainLayoutElements() && (
                     <>
                       {this.isFormSingle() && <ProjectTopTabs />}
