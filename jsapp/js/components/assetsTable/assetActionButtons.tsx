@@ -425,7 +425,10 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
       <menu className='asset-action-buttons'>
         {userCanEdit && !isCollection && (
           <Link to={this.getFormBuilderLink()} aria-label={t('Edit ##name##').replace('##name##', assetName)}>
-            <Button type='text' size='m' tooltip={t('Edit')} tabIndex={-1} tooltipPosition='right' startIcon='edit' />
+            {/* The link is the only control; hide the decorative button from assistive technology. */}
+            <span aria-hidden='true'>
+              <Button type='text' size='m' tooltip={t('Edit')} tabIndex={-1} tooltipPosition='right' startIcon='edit' />
+            </span>
           </Link>
         )}
 
@@ -465,6 +468,7 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
         )}
 
         {downloads.map((dl) => (
+          // biome-ignore lint/a11y/useAnchorContent: the link is named by aria-label; its icon button is decorative and hidden.
           <a
             href={dl.url}
             key={`dl-${dl.format}`}
@@ -472,14 +476,16 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
               .replace('##format##', dl.format.toString().toUpperCase())
               .replace('##name##', assetName)}
           >
-            <Button
-              type='text'
-              size='m'
-              tabIndex={-1}
-              tooltip={`${t('Download')} ${dl.format.toString().toUpperCase()}`}
-              tooltipPosition='right'
-              startIcon={`file-${dl.format}` as IconName}
-            />
+            <span aria-hidden='true'>
+              <Button
+                type='text'
+                size='m'
+                tabIndex={-1}
+                tooltip={`${t('Download')} ${dl.format.toString().toUpperCase()}`}
+                tooltipPosition='right'
+                startIcon={`file-${dl.format}` as IconName}
+              />
+            </span>
           </a>
         ))}
 
@@ -505,8 +511,10 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
 
             {assetType !== ASSET_TYPES.survey.id &&
               this.state.ownedCollections.length > 0 && [
-                <bem.PopoverMenu__heading key='heading'>{t('Move to')}</bem.PopoverMenu__heading>,
-                <bem.PopoverMenu__moveTo key='list'>
+                <bem.PopoverMenu__heading key='heading' role='presentation'>
+                  {t('Move to')}
+                </bem.PopoverMenu__heading>,
+                <bem.PopoverMenu__moveTo key='list' role='group' aria-label={t('Move to')}>
                   {this.state.ownedCollections.map((collection) => {
                     const modifiers = ['move-coll-item']
                     const isAssetParent = collection.url === this.props.asset.parent
