@@ -404,6 +404,14 @@ do ->
       selector.show_picker(buildEvent())
       expect(itemIds(selector)).toContain('select_one_from_file')
 
+    it 'lists the picker items row by row so Tab order matches screen order', ->
+      selector = buildRowSelector(survey: new $model.Survey())
+      selector.scrollFormBuilder = -> return
+      selector.show_picker(buildEvent())
+      expect(itemIds(selector).slice(0, 6)).toEqual(
+        ['select_one', 'select_multiple', 'text', 'integer', 'decimal', 'calculate']
+      )
+
   # -------------------------------------------------------------------------
 
   describe 'view.rowSelector: RowSelector.onSelectNewQuestionType — pii_encrypted type', ->

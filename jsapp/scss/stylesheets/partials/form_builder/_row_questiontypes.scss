@@ -33,6 +33,9 @@
   padding: 3px;
   position: relative;
   line-height: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 1px;
 
   &::after,
  &::before {
@@ -121,11 +124,12 @@ input.row__questiontypes__new-question-name {
 // The question type selector icon menu
 // ==========================================================================
 
-// .menu-row BECOMES .questiontypelist__row
-.questiontypelist__row {
-  width: 25%;
-  padding-right: 1px;
-  float: left;
+// The list is four equal columns filled row by row, so DOM (Tab) order
+// matches screen order. The eConsent signature item starts its own line.
+.row__questiontypes__list {
+  .questiontypelist__item[data-menu-item='econsent_signature'] {
+    grid-column: 1;
+  }
 }
 
 // .menu-item BECOMES .questiontypelist__item
