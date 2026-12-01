@@ -151,6 +151,11 @@
       color: colors.$kobo-gray-700;
     }
 
+    // The `overflow: hidden` above clips the global outside ring, so inset it
+    input[type="text"]:focus-visible {
+      outline-offset: -2px;
+    }
+
     span, input[type="text"] {
       width: 83%;
       border: 1px solid var(--oc-gray-ui);

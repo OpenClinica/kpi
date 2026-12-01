@@ -387,3 +387,8 @@ $assets-table-hover-bg: colors.$kobo-gray-100;
 .assets-table-row__link:focus-visible {
   outline-offset: -2px;
 }
+
+// Same for the sortable header cells: they fill their column inside the overflow container.
+.assets-table-row--header .assets-table-row__column[role='button']:focus-visible {
+  outline-offset: -2px;
+}

@@ -19,6 +19,9 @@ $k-select-menu-padding: 6px;
 // trigger from KoboDropdown, so we need this long selector
 .k-select .kobo-dropdown__trigger:focus-visible .k-select__trigger {
   @include mixins.default-ui-focus;
+  // The wrapper below drops its own outline, so draw the global ring here
+  outline: 2px solid var(--oc-focus);
+  outline-offset: 2px;
 }
 // And we need to remove the default styles from the de facto trigger
 .k-select .kobo-dropdown__trigger:focus-visible {
