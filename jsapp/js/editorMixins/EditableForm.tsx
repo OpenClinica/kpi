@@ -90,6 +90,7 @@ import { type SurveyStateStoreData, stores } from '../stores'
 import { escapeHtml, recordKeys } from '../utils'
 import AssetNavigator from './AssetNavigator'
 import FormStyleCardGrid from './FormStyleCardGrid'
+import { addToFormItem } from './addToFormItem'
 
 const ErrorMessage = makeBem(null, 'error-message')
 const ErrorMessage__strong = makeBem(null, 'error-message__header', 'strong')
@@ -1704,10 +1705,7 @@ export default function EditableForm(props: EditableFormProps) {
             <bem.FormBuilderAside__row>
               <AssetNavigator
                 onAdd={(uid: string) => {
-                  app?.ngScope?.handleItem?.({
-                    position: app.survey?.rows.length ?? 0,
-                    itemUid: uid,
-                  })
+                  app?.ngScope?.handleItem?.(addToFormItem(app.survey, uid))
                 }}
               />
             </bem.FormBuilderAside__row>

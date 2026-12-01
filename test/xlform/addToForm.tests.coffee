@@ -7,9 +7,10 @@ global.TextDecoder ?= TextDecoder
 
 $view = require("../../jsapp/xlform/src/_view")
 $model = require("../../jsapp/xlform/src/_model")
+{addToFormItem} = require("../../jsapp/js/editorMixins/addToFormItem")
 
-# The Library card "Add to form" button (EditableForm.tsx) passes
-# `position: survey.rows.length` to the same `ngScope.handleItem` that a
+# The Library card "Add to form" button (EditableForm.tsx) sends
+# `addToFormItem(survey, uid)` to the same `ngScope.handleItem` that a
 # drag-and-drop from the Library calls (view.surveyApp.coffee sortable
 # `receive`). This checks that both give the same position, and that an
 # insert at that position puts the library item at the end of the form.
@@ -64,9 +65,10 @@ do ->
       $.fn.sortable = @origSortable
 
     it 'gives the same position as a drop after the last top-level row', ->
-      buttonPosition = @survey.rows.length
+      buttonItem = addToFormItem(@survey, 'libItemUid')
+      expect(buttonItem.itemUid).toBe('libItemUid')
       lastRowEl = @list.children('li').last()
-      expect(@dropAfter(lastRowEl).position).toBe(buttonPosition)
+      expect(@dropAfter(lastRowEl).position).toBe(buttonItem.position)
       expect(@dropAfter(lastRowEl).groupId).toBe(undefined)
       ``
 
@@ -93,7 +95,7 @@ do ->
           {list_name: 'sizes', name: 'l', label: 'Large'}
         ]
       }, @survey)
-      @survey.insertSurvey(library, @survey.rows.length)
+      @survey.insertSurvey(library, addToFormItem(@survey, 'libItemUid').position)
 
       topNames = @survey.rows.map (r) -> r.get('name').get('value')
       expect(topNames).toEqual(['q1', 'q2', 'grp', 'lib_q', 'lib_grp'])
