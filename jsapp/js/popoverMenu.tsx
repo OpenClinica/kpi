@@ -163,7 +163,7 @@ export default class PopoverMenu extends React.Component<PopoverMenuProps, Popov
     } else if (step && !isOpen) {
       evt.preventDefault()
       this.toggle(nativeEvt)
-      this.setActive(step > 0 ? items[0] : null)
+      this.setActive(step > 0 ? items[0] : items[items.length - 1])
     } else if (isOpen && step && items.length) {
       evt.preventDefault()
       const from = active ? items.indexOf(active) : step > 0 ? -1 : 0

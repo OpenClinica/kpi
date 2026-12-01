@@ -41,6 +41,17 @@ describe('PopoverMenu keyboard', () => {
     expect(onClick.mock.calls).toEqual([['two', expect.anything()]])
   })
 
+  it('opens with ArrowUp on the last item; Home and End move to the first and last', () => {
+    const toggle = renderMenu('Manage')
+    fireEvent.keyDown(toggle, { key: 'ArrowUp' })
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(toggle.getAttribute('aria-activedescendant')).toBe('second')
+    fireEvent.keyDown(toggle, { key: 'Home' })
+    expect(toggle.getAttribute('aria-activedescendant')).toBe('first')
+    fireEvent.keyDown(toggle, { key: 'End' })
+    expect(toggle.getAttribute('aria-activedescendant')).toBe('second')
+  })
+
   it('Escape closes and drops aria-activedescendant', async () => {
     const toggle = renderMenu('Manage')
     fireEvent.keyDown(toggle, { key: 'ArrowDown' })
