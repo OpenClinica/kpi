@@ -208,12 +208,12 @@ class LibrarySidebar extends Reflux.Component<any, any> {
           className={'library-sidebar__new-menu' + (sessionStore.isLoggedIn ? '' : ' is-disabled')}
           aria-disabled={!sessionStore.isLoggedIn}
         >
-          <PopoverMenu type='new-menu' triggerLabel={t('new')}>
-            <bem.PopoverMenu__item onClick={this.goToBlockCreator}>
+          <PopoverMenu type='new-menu' triggerLabel={t('new')} triggerAriaLabel={t('new')}>
+            <bem.PopoverMenu__item id='library-new-question' role='option' onClick={this.goToBlockCreator}>
               <i className='k-icon-question' />
               {t('Question')}
             </bem.PopoverMenu__item>
-            <bem.PopoverMenu__item onClick={this.goToTemplateCreator}>
+            <bem.PopoverMenu__item id='library-new-template' role='option' onClick={this.goToTemplateCreator}>
               <i className='k-icon-template' />
               {t('Template')}
             </bem.PopoverMenu__item>
@@ -222,13 +222,18 @@ class LibrarySidebar extends Reflux.Component<any, any> {
               multiple={false}
               className='dropzone'
               accept={validFileTypes()}
+              // OC: the dropzone is the menu option (PopoverMenu finds items by role=option).
+              // Its file input is hidden so it is not a second, unnamed control in the option.
+              id='library-new-upload'
+              role='option'
+              inputProps={{ style: { display: 'none' } }}
             >
               <bem.PopoverMenu__link>
                 <i className='k-icon-upload' />
                 {t('Upload')}
               </bem.PopoverMenu__link>
             </Dropzone>
-            <bem.PopoverMenu__item onClick={this.goToCollectionCreator}>
+            <bem.PopoverMenu__item id='library-new-collection' role='option' onClick={this.goToCollectionCreator}>
               <i className='k-icon-folder' />
               {t('Collection')}
             </bem.PopoverMenu__item>

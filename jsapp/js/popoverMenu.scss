@@ -101,14 +101,15 @@
     color: colors.$kobo-hover-blue;
   }
 
-  &[aria-selected='true'] {
-    outline: 2px solid var(--oc-focus);
-    outline-offset: -2px;
-  }
-
   &.divider {
     border-top: 1px solid colors.$kobo-gray-300;
   }
+}
+
+// OC: not nested under __item/__link because an option can be another element (Library NEW > Upload dropzone).
+.popover-menu__content [aria-selected='true'] {
+  outline: 2px solid var(--oc-focus);
+  outline-offset: -2px;
 }
 
 .popover-menu__moveTo {
