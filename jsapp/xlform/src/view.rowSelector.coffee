@@ -84,22 +84,28 @@ module.exports = do ->
       # OC-28120: OC intentionally dropped upstream kobotoolbox/kpi#4403's
       # gate hiding these types when no files are attached. Don't reintroduce
       # it when porting a future upstream Form Designer bump.
+      # DOM order = visual row-by-row order (WCAG 2.4.3); the CSS grid does the layout.
       econsentIcon = null
-      for mrow in $icons.grouped()
-        menurow = $("<div>", class: "questiontypelist__row").appendTo $menu
-        for mitem, i in mrow when mitem
-          if mitem.get('id') is 'econsent_signature'
-            econsentIcon = mitem
-            continue
-          menurow.append $viewTemplates.$$render('xlfRowSelector.cell', mitem.attributes)
+      for mitem in $icons.models
+        if mitem.get('id') is 'econsent_signature'
+          econsentIcon = mitem
+          continue
+        $menu.append $viewTemplates.$$render('xlfRowSelector.cell', mitem.attributes)
 
       if econsentIcon and econsentSignature.isEConsentSignatureItemTypeAllowed()
-        menurow = $("<div>", class: "questiontypelist__row").appendTo $menu
-        menurow.append $viewTemplates.$$render('xlfRowSelector.cell', econsentIcon.attributes)
+        $menu.append $viewTemplates.$$render('xlfRowSelector.cell', econsentIcon.attributes)
 
       @scrollFormBuilder('+=220') unless @insertBefore
       @$('.questiontypelist__item').click _.bind(@onSelectNewQuestionType, @)
-      # OpenClinica: keyboard navigation (arrow keys + ENTER) intentionally removed
+      # OpenClinica: page-wide arrow-key navigation stays removed (OC-27826).
+      # Each type is a Tab stop; Enter or Space on it selects it.
+      @$('.questiontypelist__item').on 'keydown', (evt) =>
+        if evt.key in ['Enter', ' ']
+          evt.preventDefault()
+          # the editor's window Enter handler would click the item a second time
+          evt.stopPropagation()
+          @onSelectNewQuestionType(evt)
+        return
       return
 
     shrink: ->

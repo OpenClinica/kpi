@@ -30,14 +30,12 @@
       padding: 7px 10px;
       font-size: 13px;
       background-color: colors.$kobo-white;
-      border: 1px solid colors.$kobo-gray-85;
+      border: 1px solid var(--oc-gray-ui-on-grey);
       border-radius: 4px;
       box-sizing: border-box;
 
       &:focus {
         border-color: colors.$kobo-blue;
-        outline: 2px solid colors.$kobo-blue;
-        outline-offset: 1px;
       }
 
       &::placeholder {

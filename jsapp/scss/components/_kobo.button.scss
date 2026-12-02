@@ -99,7 +99,7 @@
   }
 
   &.kobo-button--storm {
-    background-color: colors.$kobo-storm;
+    background-color: var(--oc-storm-fill);
   }
 
   &.kobo-button--red {

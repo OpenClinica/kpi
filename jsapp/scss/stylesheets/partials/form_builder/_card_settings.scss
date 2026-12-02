@@ -187,11 +187,6 @@
       vertical-align: middle;
       flex-shrink: 0;
 
-      &:focus-visible {
-        outline: 2px solid #3B82F6;
-        outline-offset: 2px;
-      }
-
       &:checked {
         background-color: #0EA5E9;
         border-color: #0EA5E9;
@@ -217,7 +212,7 @@
   select {
     width: 100%;
     background: colors.$kobo-white;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--oc-gray-ui-on-grey);
     border-radius: 4px;
     padding: 5px 10.5px;
     font-size: 13px;
@@ -226,7 +221,6 @@
 
     &:focus {
       border-color: #3B82F6;
-      outline: none;
     }
   }
 
@@ -320,10 +314,6 @@
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-
-  // Enforce fixed visual order regardless of DOM insertion order
-  .xlf-dv-oc_description  { order: 2; }
-  .xlf-dv-oc_external     { order: 3; }
 }
 
 // Primary layout: CSS Grid outer — one row, two independent columns
@@ -407,7 +397,7 @@
 }
 
 .card__settings-close {
-  background: colors.$kobo-gray-500;
+  background: var(--oc-gray-ui);
   position: absolute;
   right: 6px;
   top: 6px;
@@ -492,7 +482,7 @@
     .select2-container-multi {
         vertical-align: top;
         display: table-cell;
-        border: 1px solid colors.$kobo-gray-500;
+        border: 1px solid var(--oc-gray-ui-on-grey);
         padding: 2px;
 
         .select2-choices {
@@ -595,7 +585,7 @@
   gap: 6px;
   padding: 10px 6px;
   background: colors.$kobo-white;
-  border: 1px solid colors.$kobo-gray-65;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 4px;
   cursor: pointer;
   text-align: center;
@@ -603,11 +593,11 @@
   transition: border-color 0.15s ease;
 
   &:hover {
-    border-color: colors.$kobo-blue;
+    border-color: var(--oc-blue-ui-on-grey);
   }
 
   &.integer-appearance-card--selected {
-    border: 2px solid colors.$kobo-blue;
+    border: 2px solid var(--oc-blue-ui-on-grey);
     background: #edf4fc;
   }
 }
@@ -642,7 +632,7 @@
   margin-top: 8px;
   padding: 6px 8px;
   font-size: 12px;
-  border: 1px solid colors.$kobo-gray-65;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 3px;
   box-sizing: border-box;
 }

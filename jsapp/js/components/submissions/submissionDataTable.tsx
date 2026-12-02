@@ -254,7 +254,10 @@ class SubmissionDataTable extends React.Component<SubmissionDataTableProps> {
         {type === QUESTION_TYPES.image.id && (
           <>
             <a href={attachment.download_url} target='_blank'>
-              <img src={attachment.download_medium_url} />
+              <img
+                src={attachment.download_medium_url}
+                alt={t('Open attachment ##name##').replace('##name##', attachmentShortFilename ?? '')}
+              />
             </a>
             <span className='print-only'>{attachmentShortFilename}</span>
           </>

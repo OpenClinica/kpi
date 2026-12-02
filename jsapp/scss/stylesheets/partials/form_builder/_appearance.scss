@@ -1,3 +1,5 @@
+@use 'scss/colors';
+
 // Appearance card-grid section
 
 .card__settings__appearance-section {
@@ -91,14 +93,14 @@
   gap: 6px;
   padding: 10px 6px 8px;
   background: #fff;
-  border: 1.5px solid #CBD5E1;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   cursor: pointer;
   text-align: center;
   transition: border-color 0.15s ease, background 0.15s ease;
 
   &:hover {
-    border-color: #94A3B8;
+    border-color: colors.$kobo-gray-700;
     background: #F8FAFC;
   }
 
@@ -137,7 +139,7 @@
 .appearance-columns-control {
   margin-top: 12px;
   padding: 12px 14px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   background: #F8FAFC;
 }
@@ -153,7 +155,7 @@
   display: flex;
   background: #F1F5F9;
   border-radius: 24px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   padding: 3px;
   width: fit-content;
 }
@@ -204,14 +206,13 @@
 .appearance-custom-input {
   width: 100%;
   padding: 6px 10px;
-  border: 1.5px solid #CBD5E1;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   font-size: 13px;
   color: #020617;
   box-sizing: border-box;
 
   &:focus {
-    outline: none;
     border-color: #378ADD;
   }
 }
@@ -289,12 +290,6 @@
     .item-width__chev {
       transform: rotate(180deg);
     }
-  }
-
-  &:focus-visible {
-    outline: 2px solid #378ADD;
-    outline-offset: 2px;
-    border-radius: 3px;
   }
 }
 
@@ -387,7 +382,7 @@
 
 .width-card {
   background: #fff;
-  border: 0.5px solid #CBD5E1;
+  border: 0.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 5px;
   padding: 10px 6px 7px;
   display: flex;
@@ -398,12 +393,7 @@
   user-select: none;
 
   &:hover {
-    border-color: #94A3B8;
-  }
-
-  &:focus-visible {
-    outline: 2px solid #378ADD;
-    outline-offset: 2px;
+    border-color: colors.$kobo-gray-700;
   }
 
   &.is-selected {
@@ -508,12 +498,6 @@
       transform: rotate(180deg);
     }
   }
-
-  &:focus-visible {
-    outline: 2px solid #378ADD;
-    outline-offset: 2px;
-    border-radius: 3px;
-  }
 }
 
 // Same style as .item-width__pill
@@ -568,7 +552,7 @@
 // Same base style as .width-card
 .group-cols-card {
   background: #fff;
-  border: 0.5px solid #CBD5E1;
+  border: 0.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 5px;
   padding: 10px 6px 7px;
   display: flex;
@@ -579,12 +563,7 @@
   user-select: none;
 
   &:hover {
-    border-color: #94A3B8;
-  }
-
-  &:focus-visible {
-    outline: 2px solid #378ADD;
-    outline-offset: 2px;
+    border-color: colors.$kobo-gray-700;
   }
 
   &.is-default {

@@ -1,12 +1,14 @@
-.input:focus-visible:not([data-error]) {
-  box-shadow: 0 0 0 2px var(--mantine-color-blue-7);
+.input:focus-visible {
+  /* Mantine sets outline: none on inputs, so restore the standard ring. */
+  outline: 2px solid var(--oc-focus);
+  outline-offset: 2px;
 }
 
 .input {
-  border-color: var(--mantine-color-gray-6);
+  border-color: var(--oc-gray-ui-on-grey);
 
   &::placeholder {
-    color: var(--mantine-color-gray-3);
+    color: var(--oc-gray-text);
     opacity: 1;
   }
 }

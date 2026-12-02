@@ -109,7 +109,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover:not([disabled]) {
-          color: colors.$kobo-teal;
+          color: var(--oc-teal-text);
         }
       }
     }
@@ -168,8 +168,7 @@ $s-form-builder-content-width: 1024px;
         font-size: 16px;
         // OpenClinica: gray underline only; blue on focus
         border: none;
-        border-bottom: 2px solid colors.$kobo-gray-400;
-        outline: none;
+        border-bottom: 2px solid var(--oc-gray-ui);
         background: transparent;
 
         &:focus {
@@ -232,7 +231,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover:not([disabled]) {
-          color: colors.$kobo-teal;
+          color: var(--oc-teal-text);
         }
       }
     }
@@ -244,24 +243,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover {
-          color: colors.$kobo-teal;
-        }
-
-        &:focus {
-          // OC-28704: outline is suppressed globally in _base.scss, so use
-          // box-shadow (unaffected by outline: none !important) to give
-          // this link a visible keyboard-focus ring. Applied on plain
-          // :focus so browsers without :focus-visible support still get a
-          // ring; the @supports block below hides it again for mouse-click
-          // focus wherever :focus-visible is supported.
-          box-shadow: 0 0 0 2px colors.$kobo-mid-blue;
-          border-radius: 4px;
-        }
-
-        @supports selector(:focus-visible) {
-          &:focus:not(:focus-visible) {
-            box-shadow: none;
-          }
+          color: var(--oc-teal-ui-on-grey);
         }
       }
     }
@@ -299,7 +281,7 @@ $s-form-builder-content-width: 1024px;
 
   &.add-questions-to-library {
     .k-icon-plus {
-      color: colors.$kobo-teal;
+      color: var(--oc-teal-ui-on-grey);
       position: absolute;
       font-size: 16px;
       left: 13px;
@@ -315,24 +297,6 @@ $s-form-builder-content-width: 1024px;
 
   &:hover:not(:disabled):not([disabled]) {
     color: colors.$kobo-gray-800;
-  }
-
-  &:focus {
-    // OC-28704: outline is suppressed globally in _base.scss, so use
-    // box-shadow (unaffected by outline: none !important) to restore a
-    // visible keyboard-focus ring, matching the OC-28489 pattern used for
-    // .asset-navigator-card__add-btn further down this file. Applied on
-    // plain :focus so browsers without :focus-visible support still get a
-    // ring; the @supports block below hides it again for mouse-click focus
-    // wherever :focus-visible is supported.
-    box-shadow: 0 0 0 2px colors.$kobo-mid-blue;
-    border-radius: 4px;
-  }
-
-  @supports selector(:focus-visible) {
-    &:focus:not(:focus-visible) {
-      box-shadow: none;
-    }
   }
 }
 
@@ -396,7 +360,7 @@ $s-form-builder-content-width: 1024px;
   --form-card-bg: #{colors.$kobo-white};
   position: relative;
   background: var(--form-card-bg);
-  border: 1.5px solid colors.$kobo-gray-400;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 3px;
   padding: 12px 6px 9px;
   display: flex;
@@ -409,14 +373,7 @@ $s-form-builder-content-width: 1024px;
   text-align: center;
 
   &:hover:not(:disabled):not(.form-style-card--selected) {
-    border-color: colors.$kobo-gray-500;
-  }
-
-  // Focus ring: _base.scss globally suppresses outline with !important,
-  // so use box-shadow (unaffected by outline:none) for keyboard visibility.
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px rgb(55 138 221 / 50%);
+    border-color: colors.$kobo-gray-700;
   }
 
   &--default:not(&--selected) {
@@ -614,7 +571,7 @@ $s-form-builder-content-width: 1024px;
 
     .settings__input {
       input[type='text'] {
-        border: 1px solid colors.$kobo-gray-300;
+        border: 1px solid var(--oc-gray-ui-on-grey);
       }
     }
   }
@@ -629,12 +586,4 @@ $s-form-builder-content-width: 1024px;
       margin-bottom: 5px;
     }
   }
-}
-
-// OC-28489: focus ring for the Search Library "Add to form" button.
-// _base.scss suppresses :focus-visible outlines globally with !important,
-// so we use box-shadow (unaffected by outline:none) to restore visibility.
-.asset-navigator-card__add-btn:focus-visible {
-  box-shadow: 0 0 0 2px colors.$kobo-mid-blue !important;
-  border-radius: 4px;
 }
