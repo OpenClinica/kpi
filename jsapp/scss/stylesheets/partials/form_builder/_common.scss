@@ -53,6 +53,10 @@
   font-weight: normal;
   color: colors.$kobo-gray-40;
   margin-top: 8px;
+
+  a {
+    color: var(--oc-blue-text-on-panel);
+  }
 }
 
 %card-expansion {

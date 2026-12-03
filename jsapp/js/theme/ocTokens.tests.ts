@@ -34,7 +34,7 @@ const TARGETS: Record<string, [number, string[]]> = {
   'gray-text-placeholder': [4.5, [WHITE]],
   'gray-text-on-panel': [4.5, ['#f1f5f9']],
   'gray-ui': [3, [WHITE]],
-  'gray-ui-light': [3, [WHITE]],
+  'gray-ui-light': [3, ['#f1f5f9', WHITE]],
   'gray-ui-on-grey': [3, [...GREY, WHITE]],
   'red-ui': [3, [...GREY, WHITE]],
   'red-ui-light': [3, [WHITE]],
