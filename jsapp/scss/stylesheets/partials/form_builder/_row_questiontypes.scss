@@ -149,7 +149,7 @@ input.row__questiontypes__new-question-name {
   }
 
   &:hover {
-    border-color: variables.$cardInSortBorderColor;
-    color: variables.$cardInSortBorderColor;
+    border-color: var(--oc-blue-text-on-grey);
+    color: var(--oc-blue-text-on-grey);
   }
 }

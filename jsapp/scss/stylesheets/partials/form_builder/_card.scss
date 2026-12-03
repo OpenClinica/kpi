@@ -20,6 +20,10 @@
     &.card--error {
         padding: 12px 20px;
         background-color: rgba(colors.$kobo-mid-red, 0.5);
+
+        .card__header-title {
+            color: #515872;
+        }
     }
 
     .card__header {
@@ -74,14 +78,14 @@
         }
 
         .ui-resizable-handle {
-            color: colors.$kobo-gray-65;
+            color: var(--oc-gray-ui-light);
         }
 
         .ui-resizable-s {
-            border-top: 1px solid colors.$kobo-gray-85;
+            border-top: 1px solid #92949f;
 
             &:hover {
-                border-top: 1px solid darken(colors.$kobo-gray-85, 20%);
+                border-top: 1px solid colors.$kobo-gray-700;
             }
         }
     }
@@ -107,8 +111,8 @@
           }
 
         &::placeholder {
-            color: inherit;
-            opacity: 0.6;
+            color: var(--oc-gray-text);
+            opacity: 1;
         }
     }
 
@@ -124,7 +128,8 @@
 
     .card__option-translation {
         &--empty {
-            opacity: 0.6;
+            color: var(--oc-gray-text);
+            opacity: 1;
         }
     }
 
@@ -147,7 +152,7 @@
         border: variables.$cardInSortBorderStyle;
 
         .card__header-title {
-            color: variables.$cardInSortBorderColor;
+            color: var(--oc-blue-text);
         }
     }
 }
