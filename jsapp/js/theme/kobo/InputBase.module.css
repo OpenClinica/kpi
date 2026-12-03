@@ -24,7 +24,7 @@
 }
 
 .input[data-error] {
-  border-color: var(--mantine-color-red-7);
+  border-color: var(--oc-red-ui-light);
 }
 
 .section {
