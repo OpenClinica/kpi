@@ -15,7 +15,7 @@ const OVERRIDES = path.join(JSAPP, 'scss/oc/_oc_overrides.scss')
 
 // Backgrounds as hex, from their Sass source (update both when a background changes):
 // #edeef2 colors.$kobo-gray-200, #f1f5f9 variables.$oc-settings-bg, #333847 colors.$kobo-gray-800,
-// #e1e3ea colors.$kobo-gray-300.
+// #e1e3ea colors.$kobo-gray-300, #eff6ff appearance pill.
 const WHITE = '#ffffff'
 const GREY = ['#edeef2', '#f1f5f9']
 const HEADER = '#333847'
@@ -26,8 +26,13 @@ const TARGETS: Record<string, [number, string[]]> = {
   'blue-ui-on-grey': [3, [...GREY, WHITE]],
   'blue-ui-light': [3, [WHITE]],
   'blue-text-on-grey': [4.5, ['#edeef2']],
+  'blue-text-on-panel': [4.5, ['#f1f5f9']],
+  'blue-text-appearance': [4.5, ['#f1f5f9', '#eff6ff']],
+  'blue-ui-panel': [3, ['#f1f5f9']],
   'gray-text': [4.5, [WHITE]],
   'gray-text-cool': [4.5, [WHITE]],
+  'gray-text-placeholder': [4.5, [WHITE]],
+  'gray-text-on-panel': [4.5, ['#f1f5f9']],
   'gray-ui': [3, [WHITE]],
   'gray-ui-light': [3, [WHITE]],
   'gray-ui-on-grey': [3, [...GREY, WHITE]],
