@@ -1,7 +1,7 @@
 import '#/bemComponents' // registers the bem.Modal__* components
 
 import { MantineProvider } from '@mantine/core'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import chai from 'chai'
 import React from 'react'
 import Modal from './modal'
@@ -10,9 +10,11 @@ function renderModal(props: Partial<React.ComponentProps<typeof Modal>> = {}) {
   return render(
     <MantineProvider>
       <Modal open onClose={props.onClose ?? (() => undefined)} title='Edit thing' {...props}>
-        <Modal.Body>
-          <button type='button'>Inside</button>
-        </Modal.Body>
+        {props.children ?? (
+          <Modal.Body>
+            <button type='button'>Inside</button>
+          </Modal.Body>
+        )}
       </Modal>
     </MantineProvider>,
   )
@@ -139,5 +141,26 @@ describe('Modal accessible dialog', () => {
     renderModal({ small: 'subtitle' as unknown as boolean })
     const dialog = screen.getByRole('dialog', { name: 'Edit thing' })
     chai.expect(document.getElementById(dialog.getAttribute('aria-labelledby') as string)).to.not.equal(null)
+  })
+
+  it('sends focus from the sentinel after an iframe back to the first control, only with hasIframe', () => {
+    renderModal({ hasIframe: true, children: <iframe title='frame' /> })
+    const dialog = screen.getByRole('dialog')
+    const sentinel = Array.from(dialog.querySelectorAll<HTMLElement>('span[tabindex="0"]')).pop() as HTMLElement
+    sentinel.focus()
+    chai.expect(document.activeElement).to.equal(dialog.querySelector('.modal__x'))
+    cleanup()
+    renderModal()
+    chai.expect(screen.getByRole('dialog').querySelector('span[tabindex="0"]')).to.equal(null)
+  })
+
+  it('sends Shift+Tab wrap from the first control into the iframe instead', () => {
+    renderModal({ hasIframe: true, children: <iframe title='frame' /> })
+    const dialog = screen.getByRole('dialog')
+    const frame = dialog.querySelector('iframe') as HTMLIFrameElement
+    const spy = jest.spyOn(frame, 'focus')
+    const sentinel = Array.from(dialog.querySelectorAll<HTMLElement>('span[tabindex="0"]')).pop() as HTMLElement
+    fireEvent.focus(sentinel, { relatedTarget: dialog.querySelector('.modal__x') })
+    chai.expect(spy.mock.calls.length).to.equal(1)
   })
 })

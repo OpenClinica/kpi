@@ -45,6 +45,8 @@ interface ModalProps {
   disableBackdropClose?: boolean
   customModalHeader?: React.ReactNode
   className?: string
+  /** Set when the content holds a cross-origin iframe, whose Tab presses FocusTrap cannot see. */
+  hasIframe?: boolean
 }
 
 /**
@@ -88,6 +90,17 @@ export default class Modal extends React.Component<ModalProps> {
       return
     }
     this.props.onClose.call(evt)
+  }
+
+  /** Last tab stop after an iframe: Tab out of the frame lands here, so send it back to the start. */
+  onSentinelFocus = (evt: React.FocusEvent<HTMLSpanElement>) => {
+    const from = evt.relatedTarget as Node | null
+    if (from && this.modalEl?.contains(from)) {
+      // FocusTrap wrapped Shift+Tab from the first control; continue into the frame instead
+      this.modalEl.querySelector('iframe')?.focus()
+    } else {
+      this.modalEl?.querySelector<HTMLElement>('.modal__x, button, [href], input, select, textarea')?.focus()
+    }
   }
 
   backdropClick(evt: TouchEvent) {
@@ -179,6 +192,13 @@ export default class Modal extends React.Component<ModalProps> {
                 {this.renderClose()}
               </bem.Modal__header>
               {this.props.children}
+              {this.props.hasIframe && (
+                <span
+                  tabIndex={0}
+                  onFocus={this.onSentinelFocus}
+                  style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}
+                />
+              )}
             </bem.Modal__content>
           </div>
         </FocusTrap>
