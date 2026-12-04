@@ -241,7 +241,6 @@ $assets-table-hover-bg: colors.$kobo-gray-100;
   }
 
   .assets-table-row__link {
-    color: var(--oc-blue-text-on-grey);
     cursor: pointer;
     position: absolute;
     z-index: z-indexes.$z-table-row-link;
