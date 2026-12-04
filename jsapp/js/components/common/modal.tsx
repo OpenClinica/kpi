@@ -94,12 +94,13 @@ export default class Modal extends React.Component<ModalProps> {
 
   /** Last tab stop after an iframe: Tab out of the frame lands here, so send it back to the start. */
   onSentinelFocus = (evt: React.FocusEvent<HTMLSpanElement>) => {
-    const from = evt.relatedTarget as Node | null
-    if (from && this.modalEl?.contains(from)) {
+    const first = this.modalEl?.querySelector<HTMLElement>('.modal__x, button, [href], input, select, textarea')
+    if (evt.relatedTarget && evt.relatedTarget === first) {
       // FocusTrap wrapped Shift+Tab from the first control; continue into the frame instead
-      this.modalEl.querySelector('iframe')?.focus()
+      this.modalEl?.querySelector('iframe')?.focus()
     } else {
-      this.modalEl?.querySelector<HTMLElement>('.modal__x, button, [href], input, select, textarea')?.focus()
+      // Tab out of the frame (relatedTarget is the iframe, null, or outside): wrap to the first control
+      first?.focus()
     }
   }
 
@@ -167,15 +168,18 @@ export default class Modal extends React.Component<ModalProps> {
   }
 
   render() {
-    const labelledByTitle = !this.props.customModalHeader && !!this.props.title
+    // A custom header names the dialog only when there is no title to use.
+    const hasCustomHeader = !!this.props.customModalHeader
+    const labelledByTitle = !!this.props.title && !hasCustomHeader
+    const labelledByHeader = hasCustomHeader && !this.props.title
     return (
       <bem.Modal__backdrop onClick={this.backdropClick.bind(this)}>
         <FocusTrap active innerRef={(el: HTMLDivElement | null) => (this.modalEl = el)}>
           <div
             role='dialog'
             aria-modal='true'
-            aria-labelledby={labelledByTitle ? this.titleId : undefined}
-            aria-label={labelledByTitle ? undefined : this.props.title}
+            aria-labelledby={labelledByTitle || labelledByHeader ? this.titleId : undefined}
+            aria-label={labelledByTitle || labelledByHeader ? undefined : this.props.title}
             className={classNames(
               'modal',
               this.props.className,
@@ -188,7 +192,13 @@ export default class Modal extends React.Component<ModalProps> {
             <bem.Modal__content>
               <bem.Modal__header>
                 {!this.props.customModalHeader && this.renderTitle()}
-                {this.props.customModalHeader}
+                {labelledByHeader ? (
+                  <div id={this.titleId} style={{ display: 'contents' }}>
+                    {this.props.customModalHeader}
+                  </div>
+                ) : (
+                  this.props.customModalHeader
+                )}
                 {this.renderClose()}
               </bem.Modal__header>
               {this.props.children}

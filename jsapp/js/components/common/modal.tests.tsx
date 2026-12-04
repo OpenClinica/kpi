@@ -32,6 +32,11 @@ describe('Modal accessible dialog', () => {
     chai.expect(screen.getByRole('dialog', { name: 'Edit thing' }).hasAttribute('aria-labelledby')).to.equal(false)
   })
 
+  it('takes the dialog name from a custom header when there is no title', () => {
+    renderModal({ title: undefined, customModalHeader: <span>Custom name</span> })
+    chai.expect(screen.getByRole('dialog', { name: 'Custom name' })).to.not.equal(null)
+  })
+
   it('moves focus inside on open and refocuses the opener on unmount', async () => {
     const opener = document.createElement('button')
     document.body.appendChild(opener)
@@ -162,5 +167,16 @@ describe('Modal accessible dialog', () => {
     const sentinel = Array.from(dialog.querySelectorAll<HTMLElement>('span[tabindex="0"]')).pop() as HTMLElement
     fireEvent.focus(sentinel, { relatedTarget: dialog.querySelector('.modal__x') })
     chai.expect(spy.mock.calls.length).to.equal(1)
+  })
+
+  it('wraps forward Tab from the iframe to the first control, not back into the iframe', () => {
+    renderModal({ hasIframe: true, children: <iframe title='frame' /> })
+    const dialog = screen.getByRole('dialog')
+    const frame = dialog.querySelector('iframe') as HTMLIFrameElement
+    const spy = jest.spyOn(frame, 'focus')
+    const sentinel = Array.from(dialog.querySelectorAll<HTMLElement>('span[tabindex="0"]')).pop() as HTMLElement
+    fireEvent.focus(sentinel, { relatedTarget: frame })
+    chai.expect(spy.mock.calls.length).to.equal(0)
+    chai.expect(document.activeElement).to.equal(dialog.querySelector('.modal__x'))
   })
 })
