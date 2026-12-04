@@ -20,10 +20,6 @@
     &.card--error {
         padding: 12px 20px;
         background-color: rgba(colors.$kobo-mid-red, 0.5);
-
-        .card__header-title {
-            color: #515872;
-        }
     }
 
     .card__header {
@@ -159,6 +155,7 @@
 
 .card--error {
     background-color: rgba(colors.$kobo-mid-red, 0.5);
+    color: #515872; // 4.5:1 on the red tint (WCAG 1.4.3)
 }
 
 // ==========================================================================
