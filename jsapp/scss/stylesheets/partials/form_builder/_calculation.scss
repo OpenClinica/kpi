@@ -61,7 +61,7 @@
     }
 
     &::placeholder {
-      color: #94A3B8;
+      color: var(--oc-gray-text-placeholder);
       font-family: monospace;
     }
   }

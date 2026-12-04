@@ -121,7 +121,7 @@ input[class].input.input {
   }
 
   &::placeholder {
-    color: colors.$kobo-gray-600;
+    color: var(--oc-gray-text-cool);
     opacity: 1;
   }
 }

@@ -206,10 +206,11 @@ $s-form-builder-content-width: 1024px;
       .k-button.k-button--type-secondary {
         background-color: colors.$kobo-white;
         border: 2px solid colors.$kobo-blue;
-        color: colors.$kobo-blue;
+        color: var(--oc-blue-text);
 
         &:hover:not([disabled]) {
           background-color: colors.$kobo-bg-blue;
+          color: #006fcb;
         }
       }
     }
