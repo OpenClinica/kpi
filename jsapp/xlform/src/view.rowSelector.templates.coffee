@@ -10,7 +10,7 @@ module.exports = do ->
       template = """
           <div class="row__questiontypes row-fluid clearfix">
             #{closeRowSelectorButton()}
-            <input type="text" value="#{name}" class="row__questiontypes__new-question-name js-cancel-sort" dir="auto" />
+            <input type="text" value="#{name}" class="row__questiontypes__new-question-name js-cancel-sort" dir="auto" aria-label="#{t('Question label')}" />
             <div class="row__questiontypes__list clearfix"></div>
           </div>
       """
