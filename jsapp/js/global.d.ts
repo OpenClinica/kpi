@@ -104,7 +104,7 @@ interface AlertifyDialogInstance {
     buttonTemplate: HTMLElement
   }
   get: (key: string) => any
-  hooks: {}
+  hooks: { onshow?: () => void }
   isMaximized: Function
   isModal: Function
   isOpen: Function
