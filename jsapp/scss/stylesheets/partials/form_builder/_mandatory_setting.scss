@@ -35,11 +35,11 @@
       box-sizing: border-box;
 
       &:focus {
-        border-color: colors.$kobo-blue;
+        border-color: var(--oc-blue-ui-panel);
       }
 
       &::placeholder {
-        color: colors.$kobo-gray-65;
+        color: var(--oc-gray-text-on-panel);
       }
     }
 

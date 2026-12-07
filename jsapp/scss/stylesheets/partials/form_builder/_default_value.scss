@@ -35,7 +35,7 @@
     }
 
     &::placeholder {
-      color: #94A3B8;
+      color: var(--oc-gray-text-placeholder);
     }
   }
 
@@ -71,7 +71,7 @@
     }
 
     a {
-      color: colors.$kobo-blue;
+      color: var(--oc-blue-text-on-panel);
       text-decoration: underline;
     }
   }
