@@ -171,7 +171,7 @@ export default class Modal extends React.Component<ModalProps> {
     // A custom header names the dialog only when there is no title to use.
     const hasCustomHeader = !!this.props.customModalHeader
     const labelledByTitle = !!this.props.title && !hasCustomHeader
-    const labelledByHeader = hasCustomHeader && !this.props.title
+    const labelledByHeader = hasCustomHeader && !this.props.title && React.isValidElement(this.props.customModalHeader)
     return (
       <bem.Modal__backdrop onClick={this.backdropClick.bind(this)}>
         <FocusTrap active innerRef={(el: HTMLDivElement | null) => (this.modalEl = el)}>
@@ -192,13 +192,11 @@ export default class Modal extends React.Component<ModalProps> {
             <bem.Modal__content>
               <bem.Modal__header>
                 {!this.props.customModalHeader && this.renderTitle()}
-                {labelledByHeader ? (
-                  <div id={this.titleId} style={{ display: 'contents' }}>
-                    {this.props.customModalHeader}
-                  </div>
-                ) : (
-                  this.props.customModalHeader
-                )}
+                {labelledByHeader && React.isValidElement(this.props.customModalHeader)
+                  ? React.cloneElement(this.props.customModalHeader as React.ReactElement<{ id?: string }>, {
+                      id: this.titleId,
+                    })
+                  : this.props.customModalHeader}
                 {this.renderClose()}
               </bem.Modal__header>
               {this.props.children}
