@@ -25,11 +25,6 @@ $s-form-builder-content-width: 1024px;
   padding: 20px 40px;
   width: auto;
 
-  // OC-29626: the scroller fills the page, so an outside ring would be clipped.
-  &:focus-visible {
-    outline-offset: -2px;
-  }
-
   .form-builder-message-box {
     max-width: $s-form-builder-content-width;
     margin-left: auto;

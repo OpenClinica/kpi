@@ -53,13 +53,6 @@
   font-weight: normal;
   color: colors.$kobo-gray-40;
   margin-top: 8px;
-
-  // OC-29626: the link sits on the grey panel. The underline also shows it is a
-  // link without relying on colour (WCAG 1.4.1).
-  a {
-    color: var(--oc-blue-text-on-grey);
-    text-decoration: underline;
-  }
 }
 
 %card-expansion {
