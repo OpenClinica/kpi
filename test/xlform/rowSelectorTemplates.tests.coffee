@@ -32,6 +32,10 @@ do ->
       html = $rowSelectorTemplates.line('')
       expect(html.indexOf('value=""')).not.toBe(-1)
 
+    it 'gives the question name input an accessible name', ->
+      html = $rowSelectorTemplates.line('test')
+      expect(html.indexOf('aria-label="Question label"')).not.toBe(-1)
+
     it 'includes the close button with js-close-row-selector class', ->
       html = $rowSelectorTemplates.line('test')
       expect(html.indexOf('js-close-row-selector')).not.toBe(-1)

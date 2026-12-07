@@ -100,7 +100,7 @@
   }
 
   .kobo-select__placeholder {
-    color: colors.$kobo-gray-500;
+    color: var(--oc-gray-text);
   }
 
   .kobo-select__indicator-separator {
@@ -162,7 +162,7 @@
 
     &.kobo-select__option--is-selected {
       background-color: colors.$kobo-white;
-      color: colors.$kobo-blue;
+      color: var(--oc-blue-text-on-grey);
       font-weight: 700;
     }
 

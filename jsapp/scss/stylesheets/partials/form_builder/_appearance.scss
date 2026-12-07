@@ -1,5 +1,10 @@
 @use 'scss/colors';
 
+// Closest passing shades on the settings panel (#f1f5f9)
+$appearance-hint: #617188;
+$appearance-advisory: #637185;
+$appearance-code: #6e6e6e;
+
 // Appearance card-grid section
 
 .card__settings__appearance-section {
@@ -48,7 +53,7 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  color: #378ADD;
+  color: var(--oc-blue-text-appearance);
   background: #EFF6FF;
   margin: 10px 0;
   white-space: nowrap;
@@ -109,7 +114,7 @@
     background: #EFF6FF;
 
     .appearance-card__label {
-      color: #378ADD;
+      color: var(--oc-blue-text-appearance);
       font-weight: 600;
     }
   }
@@ -175,11 +180,11 @@
   transition: background 0.15s ease, color 0.15s ease;
 
   &:hover {
-    color: #378ADD;
+    color: var(--oc-blue-text-appearance);
   }
 
   &.is-active {
-    background: #378ADD;
+    background: #2379ca;
     color: #fff;
     font-weight: 600;
   }
@@ -189,7 +194,7 @@
   margin-top: 8px;
   font-size: 11px;
   font-style: italic;
-  color: #64748B;
+  color: $appearance-hint;
 
   code {
     font-family: Menlo, Consolas, monospace;
@@ -345,7 +350,7 @@
 
 .item-width__context {
   font-size: 11px;
-  color: #64748B;
+  color: $appearance-hint;
   font-style: italic;
   margin: 3px 0 0 0;
 }
@@ -366,7 +371,7 @@
 
 .item-width__advisory {
   font-size: 11px;
-  color: #94A3B8;
+  color: $appearance-advisory;
   font-style: italic;
   margin-top: 6px;
 }
@@ -459,7 +464,7 @@
 
 .width-card__code {
   font-size: 9px;
-  color: #aaa;
+  color: $appearance-code;
   font-family: monospace;
   text-align: center;
 }
@@ -536,7 +541,7 @@
 
 .group-cols__instruction {
   font-size: 11px;
-  color: #64748B;
+  color: $appearance-hint;
   font-style: italic;
   margin-top: 0;
   margin-bottom: 8px;
@@ -623,14 +628,14 @@
 
 .group-cols-card__code {
   font-size: 9px;
-  color: #aaa;
+  color: $appearance-code;
   font-family: monospace;
   text-align: center;
 }
 
 .group-cols__advisory {
   font-size: 11px;
-  color: #94A3B8;
+  color: $appearance-advisory;
   font-style: italic;
   margin-top: 6px;
 }

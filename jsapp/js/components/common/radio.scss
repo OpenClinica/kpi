@@ -37,7 +37,7 @@
     appearance: none;
     position: relative;
     margin: 0;
-    color: colors.$kobo-gray-500;
+    color: var(--oc-gray-ui-light);
     border: 1px solid currentcolor;
     background-color: colors.$kobo-white;
     width: 20px;
@@ -70,6 +70,17 @@
   // Idle checked state
   .radio__input:checked {
     color: var(--oc-blue-ui-on-grey);
+  }
+
+  // Forced colours drop the author colours, so the checked dot needs a system colour.
+  @media (forced-colors: active) {
+    .radio__input:checked {
+      border-color: Highlight;
+
+      &::after {
+        background-color: Highlight;
+      }
+    }
   }
 
   // Disabled state

@@ -2,7 +2,6 @@
 @use 'scss/breakpoints';
 @use 'scss/colors';
 @use 'scss/libs/_mdl';
-@use 'sass:color';
 
 // Popover menu
 .popover-menu {
@@ -194,7 +193,7 @@
     color: colors.$kobo-blue;
 
     &:hover {
-      color: color.adjust(colors.$kobo-blue, $lightness: 10%);
+      color: var(--oc-blue-ui-light);
     }
   }
 

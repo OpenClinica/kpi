@@ -1950,7 +1950,7 @@ export default function EditableForm(props: EditableFormProps) {
           </bem.FormBuilder>
 
           {state.enketopreviewOverlay && (
-            <Modal open large onClose={hidePreview} title={t('Form Preview')}>
+            <Modal open large hasIframe onClose={hidePreview} title={t('Form Preview')}>
               <Modal.Body>
                 <div className='enketo-holder'>
                   <iframe src={state.enketopreviewOverlay} title={t('Form preview')} />
