@@ -23,7 +23,6 @@ const HEADER = '#333847'
 // token -> [target ratio, backgrounds]
 const TARGETS: Record<string, [number, string[]]> = {
   'blue-text': [4.5, [WHITE]],
-  'blue-text-on-grey': [4.5, [...GREY, WHITE]],
   'blue-ui-on-grey': [3, [...GREY, WHITE]],
   'blue-ui-light': [3, [WHITE]],
   'blue-text-on-grey': [4.5, ['#edeef2']],

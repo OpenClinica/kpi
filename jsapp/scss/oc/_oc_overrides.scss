@@ -2,7 +2,6 @@
  * Single source of every value; ocTokens.tests.ts checks the contrast of each. */
 :root {
   --oc-blue-text: #0078d5;
-  --oc-blue-text-on-grey: #0065c1;
   --oc-blue-ui-on-grey: #138deb;
   --oc-blue-ui-light: #3f9ae4;
   --oc-blue-text-on-grey: #006dc8;
@@ -26,10 +25,9 @@
   --oc-focus-on-dark: #ffffff;
 }
 
-// OC-29626: the logic panel link sits on the grey panel. The underline also shows
-// it is a link without relying on colour (WCAG 1.4.1).
+// OC-29626: the underline shows the logic panel link is a link without relying on
+// colour (WCAG 1.4.1). The colour comes from _common.scss (--oc-blue-text-on-panel).
 .panel__doc-link a {
-  color: var(--oc-blue-text-on-grey);
   text-decoration: underline;
 }
 
