@@ -1928,7 +1928,12 @@ export default function EditableForm(props: EditableFormProps) {
                 order. It's still visually docked via CSS (position: absolute). */}
             {renderAside()}
 
-            <bem.FormBuilder__contents>
+            {/* OC-29626: the scroller takes keyboard focus so a keyboard user can scroll it. */}
+            <bem.FormBuilder__contents
+              tabIndex={generateDialogOpen ? -1 : 0}
+              role='region'
+              aria-label={t('Form editor')}
+            >
               {/* OC fork (P1.1 AC2): layout-neutral wrapper so the AI dialog's
                   inert boundary can cover the scroller's CONTENT while the
                   scroll container itself stays hit-testable (scrollable). */}

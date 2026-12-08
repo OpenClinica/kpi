@@ -25,6 +25,25 @@
   --oc-focus-on-dark: #ffffff;
 }
 
+// OC-29626: the underline shows the logic panel link is a link without relying on
+// colour (WCAG 1.4.1). The colour comes from _common.scss (--oc-blue-text-on-panel).
+.panel__doc-link a {
+  text-decoration: underline;
+}
+
+// OC-29626: the form editor scroller fills the page, so its focus ring sits inside
+// the box. The question cards are positioned and would paint over it. The scroller
+// becomes a stacking context and the content goes behind it, only while focused.
+.form-builder__contents:focus-visible {
+  outline-offset: -2px;
+  isolation: isolate;
+
+  > .form-builder__contents-inner {
+    position: relative;
+    z-index: -1;
+  }
+}
+
 .asset-label {
   display: inline-block;
 
