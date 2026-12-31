@@ -284,13 +284,13 @@ export default class AssetsTable extends React.Component<AssetsTableProps, Asset
     }
 
     // empty icon to take up space in column
-    let icon = <i className='k-icon' />
+    let icon = <i className='k-icon' aria-hidden />
     if (this.props.orderColumnId === columnDef.id) {
       if (this.props.orderValue === ORDER_DIRECTIONS.ascending) {
-        icon = <i className='k-icon k-icon-angle-up' />
+        icon = <i className='k-icon k-icon-angle-up' aria-hidden />
       }
       if (this.props.orderValue === ORDER_DIRECTIONS.descending) {
-        icon = <i className='k-icon k-icon-angle-down' />
+        icon = <i className='k-icon k-icon-angle-down' aria-hidden />
       }
     }
 

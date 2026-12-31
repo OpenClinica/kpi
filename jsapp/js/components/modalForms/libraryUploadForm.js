@@ -85,7 +85,7 @@ const LibraryUploadForm = observer(
                   rejectClassName='dropzone-reject'
                   accept={validFileTypes()}
                 >
-                  <i className='k-icon k-icon-file-xls' />
+                  <i className='k-icon k-icon-file-xls' aria-hidden />
                   {this.state.currentFile && this.state.currentFile.name}
                   {!this.state.currentFile && t(' Drag and drop the XLSForm file here or click to browse')}
                 </Dropzone>

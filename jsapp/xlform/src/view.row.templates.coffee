@@ -95,7 +95,7 @@ module.exports = do ->
       <section class="card__settings  row-extras row-extras--depr">
         <i class="card__settings-close k-icon k-icon-close js-toggle-card-settings js-icon-button" role="button" tabindex="0" aria-label="#{t("Close settings")}"></i>
         <ul class="card__settings__tabs">
-          <li class="heading"><i class="k-icon k-icon-edit"></i> #{t("Edit")}</li>
+          <li class="heading"><i class="k-icon k-icon-edit" aria-hidden="true"></i> #{t("Edit")}</li>
           <li data-card-settings-tab-id="row-options" class="card__settings__tabs__tab card__settings__tabs__tab--active">
             #{t("All group settings")}
           </li>
@@ -134,7 +134,7 @@ module.exports = do ->
       <section class="card__settings  row-extras row-extras--depr">
         <i class="card__settings-close k-icon k-icon-close js-toggle-card-settings js-icon-button" role="button" tabindex="0" aria-label="#{t("Close settings")}"></i>
         <ul class="card__settings__tabs">
-          <li class="heading"><i class="k-icon k-icon-edit"></i> #{t("Edit")}</li>
+          <li class="heading"><i class="k-icon k-icon-edit" aria-hidden="true"></i> #{t("Edit")}</li>
           <li data-card-settings-tab-id="row-options" class="card__settings__tabs__tab--active">
             #{t("Question Options")}
           </li>

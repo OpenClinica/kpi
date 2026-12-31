@@ -51,7 +51,7 @@ export function multiConfirm(confirmId: string, title: string, message: string, 
             if (button.icon) {
               buttonLabel = `
                   <span>
-                    <i class="k-icon ${button.icon}"></i>
+                    <i class="k-icon ${button.icon}" aria-hidden="true"></i>
                     ${button.label}
                   </span>
                 `

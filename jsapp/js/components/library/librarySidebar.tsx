@@ -210,11 +210,11 @@ class LibrarySidebar extends Reflux.Component<any, any> {
         >
           <PopoverMenu type='new-menu' triggerLabel={t('new')} triggerAriaLabel={t('new')}>
             <bem.PopoverMenu__item id='library-new-question' role='option' onClick={this.goToBlockCreator}>
-              <i className='k-icon-question' />
+              <i className='k-icon-question' aria-hidden />
               {t('Question')}
             </bem.PopoverMenu__item>
             <bem.PopoverMenu__item id='library-new-template' role='option' onClick={this.goToTemplateCreator}>
-              <i className='k-icon-template' />
+              <i className='k-icon-template' aria-hidden />
               {t('Template')}
             </bem.PopoverMenu__item>
             <Dropzone
@@ -229,12 +229,12 @@ class LibrarySidebar extends Reflux.Component<any, any> {
               inputProps={{ style: { display: 'none' } }}
             >
               <bem.PopoverMenu__link>
-                <i className='k-icon-upload' />
+                <i className='k-icon-upload' aria-hidden />
                 {t('Upload')}
               </bem.PopoverMenu__link>
             </Dropzone>
             <bem.PopoverMenu__item id='library-new-collection' role='option' onClick={this.goToCollectionCreator}>
-              <i className='k-icon-folder' />
+              <i className='k-icon-folder' aria-hidden />
               {t('Collection')}
             </bem.PopoverMenu__item>
           </PopoverMenu>
@@ -245,7 +245,7 @@ class LibrarySidebar extends Reflux.Component<any, any> {
             m={{ selected: this.isMyLibrarySelected() }}
             onClick={this.clickWithoutCollectionFilter}
           >
-            <i className='k-icon k-icon-library' />
+            <i className='k-icon k-icon-library' aria-hidden />
             <bem.FormSidebar__labelText>{t('Library')}</bem.FormSidebar__labelText>
             <bem.FormSidebar__labelCount>{this.state.libraryTotalCount}</bem.FormSidebar__labelCount>
           </bem.FormSidebar__label>
@@ -265,7 +265,7 @@ class LibrarySidebar extends Reflux.Component<any, any> {
                     data-collection-uid={collection.uid}
                     data-collection-name={collection.name}
                   >
-                    <i className='k-icon-folder' />
+                    <i className='k-icon-folder' aria-hidden />
                     {collection.name}
                   </bem.FormSidebar__itemlink>
                   {subdomainLibraryStore.getCollectionUid() === collection.uid && (
@@ -282,7 +282,7 @@ class LibrarySidebar extends Reflux.Component<any, any> {
                         data-collection-uid={collection.uid}
                         data-collection-name={collection.name}
                       >
-                        <i className='k-icon-edit' />
+                        <i className='k-icon-edit' aria-hidden />
                         {t('Rename')}
                       </bem.PopoverMenu__link>
                       <bem.PopoverMenu__link
@@ -292,7 +292,7 @@ class LibrarySidebar extends Reflux.Component<any, any> {
                         onClick={() => this.deleteCollection(collection)}
                         data-collection-uid={collection.uid}
                       >
-                        <i className='k-icon-trash' />
+                        <i className='k-icon-trash' aria-hidden />
                         {t('Delete')}
                       </bem.PopoverMenu__link>
                     </PopoverMenu>

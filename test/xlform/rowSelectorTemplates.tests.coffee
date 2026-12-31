@@ -82,6 +82,10 @@ do ->
       html = $rowSelectorTemplates.cell(@sampleAtts)
       expect(html.indexOf('k-icon k-icon-qt-text')).not.toBe(-1)
 
+    it 'marks the decorative type icon as aria-hidden', ->
+      html = $rowSelectorTemplates.cell(@sampleAtts)
+      expect($(html).find('i').attr('aria-hidden')).toBe('true')
+
     it 'renders the label text', ->
       html = $rowSelectorTemplates.cell(@sampleAtts)
       expect(html.indexOf('Text')).not.toBe(-1)
@@ -307,6 +311,10 @@ do ->
     it 'names the matrix item label field without the placeholder', ->
       $html = $($rowTemplates.koboMatrixView())
       expect($html.find('.js-card-label').attr('aria-label')).toBe('Item label')
+
+    it 'marks the icon of the settings "Edit" heading as aria-hidden', ->
+      expect($($rowTemplates.rowSettingsView()).find('.heading i').attr('aria-hidden')).toBe('true')
+      expect($($rowTemplates.groupSettingsView()).find('.heading i').attr('aria-hidden')).toBe('true')
 
     it 'renders the same add-item spacer for rowErrorView', ->
       html = $rowTemplates.rowErrorView('<Row/>')
