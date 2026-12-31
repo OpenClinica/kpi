@@ -211,8 +211,8 @@ module.exports = do ->
           </div>
           <div class="card__text">
             <div class="card__header-name js-cancel-select-row js-cancel-sort"></div>
-            <textarea rows="1" placeholder="#{t("Enter question label (required for item to be visible)")}" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto"></textarea>
-            <input type="text" placeholder="#{t("Enter question hint (optional)")}" class="card__header-hint js-card-hint js-cancel-select-row js-cancel-sort" dir="auto">
+            <textarea rows="1" aria-label="#{t("Question label")}" placeholder="#{t("Enter question label (required for item to be visible)")}" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto"></textarea>
+            <input type="text" aria-label="#{t("Question hint")}" placeholder="#{t("Enter question hint (optional)")}" class="card__header-hint js-card-hint js-cancel-select-row js-cancel-sort" dir="auto">
           </div>
           <div class="card__buttons">
             <span class="card__buttons__button card__buttons__button--settings card__buttons__button--gray js-toggle-card-settings js-icon-button" data-button-name="settings" role="button" tabindex="0" aria-label="#{t("Question settings")}"><i class="k-icon k-icon-edit" aria-hidden="true"></i></span>
@@ -285,7 +285,7 @@ module.exports = do ->
             <div class="noop card__indicator__icon"><i class="card__header-icon k-icon k-icon-matrix"></i></div>
           </div>
           <div class="card__text">
-            <input type="text" placeholder="#{t("Item label is required")}" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto">
+            <input type="text" aria-label="#{t("Item label")}" placeholder="#{t("Item label is required")}" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto">
           </div>
           <div class="card__buttons">
             <span class="card__buttons__button card__buttons__button--settings card__buttons__button--gray js-toggle-card-settings js-icon-button" data-button-name="settings" role="button" tabindex="0" aria-label="#{t("Question settings")}"><i class="k-icon k-icon-edit" aria-hidden="true"></i></span>

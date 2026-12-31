@@ -299,6 +299,15 @@ do ->
       expect(html.indexOf('survey__row__spacer-rule')).not.toBe(-1)
       expect(/<button[^>]*class="[^"]*\bbtn--addrow\b/.test(html)).toBe(true)
 
+    it 'names the question label and hint fields without the placeholder', ->
+      $html = $($rowTemplates.xlfRowView(@surveyView))
+      expect($html.find('.js-card-label').attr('aria-label')).toBe('Question label')
+      expect($html.find('.js-card-hint').attr('aria-label')).toBe('Question hint')
+
+    it 'names the matrix item label field without the placeholder', ->
+      $html = $($rowTemplates.koboMatrixView())
+      expect($html.find('.js-card-label').attr('aria-label')).toBe('Item label')
+
     it 'renders the same add-item spacer for rowErrorView', ->
       html = $rowTemplates.rowErrorView('<Row/>')
       expect(html.indexOf('survey__row__spacer-rule')).not.toBe(-1)
