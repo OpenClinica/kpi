@@ -6,6 +6,7 @@ import { ROUTES } from '#/router/routerConstants'
 import LibrarySidebar from './librarySidebar'
 
 const mockNavigate = jest.fn()
+let mockCollectionUid: string | null = null
 jest.mock('#/components/formBuilder/econsentSignature', () => ({
   navigatePreservingEConsent: (...args: unknown[]) => mockNavigate(...args),
 }))
@@ -14,14 +15,18 @@ jest.mock('#/oc/subdomainLibraryStore', () => ({
   default: {
     listen: jest.fn(() => jest.fn()),
     getCurrentUserRootAssets: () => 0,
-    getCollectionUid: () => null,
+    getCollectionUid: () => mockCollectionUid,
   },
 }))
 jest.mock('#/assetQuickActions', () => ({ deleteAsset: jest.fn(), manageAssetSettings: jest.fn() }))
 jest.mock('#/router/legacy', () => ({ ...jest.requireActual('#/router/legacy'), routerIsActive: () => false }))
 jest.mock('./managedCollectionsStore', () => ({
   __esModule: true,
-  default: { listen: jest.fn(() => jest.fn()), data: { collections: [] }, find: jest.fn() },
+  default: {
+    listen: jest.fn(() => jest.fn()),
+    data: { collections: [{ uid: 'c1', name: 'Collection 1' }] },
+    find: jest.fn(),
+  },
 }))
 
 const renderSidebar = () =>
@@ -67,5 +72,29 @@ describe('LibrarySidebar NEW menu keyboard', () => {
     fireEvent.keyDown(toggle, { key: 'Enter' })
     expect(inputClick).toHaveBeenCalledTimes(1)
     inputClick.mockRestore()
+  })
+})
+
+describe('LibrarySidebar icons', () => {
+  afterEach(() => {
+    mockCollectionUid = null
+  })
+
+  it('hides every icon from screen readers, also in the menus', () => {
+    mockCollectionUid = 'c1'
+    renderSidebar()
+    const icons = Array.from(document.querySelectorAll('i'))
+    expect(icons.map((el) => el.className)).toEqual(
+      expect.arrayContaining([
+        'k-icon-question',
+        'k-icon-template',
+        'k-icon-upload',
+        'k-icon k-icon-library',
+        'k-icon-folder',
+        'k-icon-edit',
+        'k-icon-trash',
+      ]),
+    )
+    expect(icons.filter((el) => el.getAttribute('aria-hidden') !== 'true')).toEqual([])
   })
 })

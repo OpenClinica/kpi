@@ -467,6 +467,13 @@ module.exports = do ->
 
   viewRowDetail.DetailViewMixins = {}
 
+  # The type icon is the only sign of the question type, so its name must match the tooltip.
+  # The name is on the icon itself: role=img on the parent would hide the locked-question tooltip inside it.
+  setTypeIconLabel = ($card, label) ->
+    $card.find('.card__indicator__icon').attr('data-tip', label)
+    $card.find('.card__header-icon').attr({role: 'img', 'aria-label': label})
+    return
+
   viewRowDetail.DetailViewMixins.type =
     html: -> false
     insertInDOM: (rowView)->
@@ -485,8 +492,9 @@ module.exports = do ->
           if !iconClassName
             console?.error("could not find icon for type: #{typeStr}")
             iconClassName = "k-icon k-icon-alert"
+            iconLabel = typeStr
         rowView.$el.find(".card__header-icon").addClass('k-icon').addClass(iconClassName)
-        rowView.$el.find(".card__indicator__icon").attr("data-tip", "#{iconLabel}")
+        setTypeIconLabel(rowView.$el, iconLabel)
       return
     onOcCustomEvent: (ocCustomEventArgs) ->
       sender = ocCustomEventArgs.sender
@@ -495,24 +503,23 @@ module.exports = do ->
       questionId = @model._parent.cid
       if (sender.key is 'bind::oc:external') and (questionId is senderQuestionId)
         $headerIcon = @rowView.$el.find(".card__header-icon")
-        $indicatorIcon = @rowView.$el.find(".card__indicator__icon")
         typeStr = @model.get("typeId")
         iconDef = $icons.get(typeStr)
 
         $headerIcon.removeClass (i, cls) -> (cls.match(/\bk-icon-\S+/g) || []).join(' ')
         if senderValue is 'contactdata'
           $headerIcon.addClass("k-icon k-icon-lock")
-          $indicatorIcon.attr("data-tip", t("PII (Encrypted)"))
+          setTypeIconLabel(@rowView.$el, t("PII (Encrypted)"))
         else if senderValue is 'signature'
           $headerIcon.addClass("k-icon k-icon-econsent-signature")
-          $indicatorIcon.attr("data-tip", t("eConsent Signature"))
+          setTypeIconLabel(@rowView.$el, t("eConsent Signature"))
         else
           if iconDef
             $headerIcon.addClass(iconDef.get("iconClassName"))
-            $indicatorIcon.attr("data-tip", iconDef.get("label"))
+            setTypeIconLabel(@rowView.$el, iconDef.get("label"))
           else
             $headerIcon.addClass("k-icon-alert")
-            $indicatorIcon.attr("data-tip", typeStr)
+            setTypeIconLabel(@rowView.$el, typeStr)
       return
 
 

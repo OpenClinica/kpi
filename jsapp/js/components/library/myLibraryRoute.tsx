@@ -203,7 +203,7 @@ export default class MyLibraryRoute extends React.Component<{}, MyLibraryRouteSt
             </bem.Breadcrumbs__crumb>
             {subdomainLibraryStore.getCollectionUid() && (
               <React.Fragment>
-                <i className='k-icon k-icon-angle-right' />
+                <i className='k-icon k-icon-angle-right' aria-hidden />
                 <bem.Breadcrumbs__crumb>
                   {subdomainLibraryStore.getCollectionData()?.name || t('Collection')}
                 </bem.Breadcrumbs__crumb>
@@ -231,7 +231,7 @@ export default class MyLibraryRoute extends React.Component<{}, MyLibraryRouteSt
           />
 
           <div className='dropzone-active-overlay'>
-            <i className='k-icon k-icon-upload' />
+            <i className='k-icon k-icon-upload' aria-hidden />
             {t('Drop files to upload')}
           </div>
         </Dropzone>

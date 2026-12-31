@@ -504,7 +504,7 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
                 role='option'
                 onClick={this.moveToCollection.bind(this, null)}
               >
-                <i className='k-icon k-icon-folder-out' />
+                <i className='k-icon k-icon-folder-out' aria-hidden />
                 {t('Remove from collection')}
               </bem.PopoverMenu__link>
             )}
@@ -532,8 +532,8 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
                         title={displayName}
                         m={modifiers}
                       >
-                        {isAssetParent && <i className='k-icon k-icon-check' />}
-                        {!isAssetParent && <i className='k-icon k-icon-folder-in' />}
+                        {isAssetParent && <i className='k-icon k-icon-check' aria-hidden />}
+                        {!isAssetParent && <i className='k-icon k-icon-folder-in' aria-hidden />}
                         {displayName}
                       </bem.PopoverMenu__item>
                     )

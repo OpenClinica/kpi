@@ -73,7 +73,7 @@ class SearchBox extends React.Component<SearchBoxProps, SearchBoxState> {
   render() {
     return (
       <bem.Search>
-        <bem.Search__icon className='k-icon k-icon-search' />
+        <bem.Search__icon className='k-icon k-icon-search' aria-hidden />
         <bem.SearchInput
           type='text'
           value={this.state.inputVal}

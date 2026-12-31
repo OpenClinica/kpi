@@ -1918,6 +1918,7 @@ export default function EditableForm(props: EditableFormProps) {
           state.preventNavigatingOut && <Prompt />
         }
         <div className='form-builder-wrapper' ref={formBuilderWrapRef}>
+          <VisuallyHidden component='h1'>{t('Form Designer')}</VisuallyHidden>
           <bem.FormBuilder>
             {renderFormBuilderHeader()}
 
@@ -1975,8 +1976,6 @@ export default function EditableForm(props: EditableFormProps) {
 
           {/* OC fork (P1.1): AI Generator dialog (portals to document.body itself). */}
           {renderAiGeneratorDialog()}
-
-          <VisuallyHidden component='h1'>{t('Form Designer')}</VisuallyHidden>
         </div>
       </>
     </DocumentTitle>
