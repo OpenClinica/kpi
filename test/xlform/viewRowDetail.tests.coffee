@@ -711,6 +711,26 @@ do ->
       })
       expect(@$cardEl.find('.card__indicator__icon').attr('data-tip')).toBe('PII (Encrypted)')
 
+    it 'names the icon after the question type, and keeps the name equal to the tooltip', ->
+      expectName = (name) =>
+        $icon = @$cardEl.find('.card__header-icon')
+        expect($icon.attr('role')).toBe('img')
+        expect($icon.attr('aria-label')).toBe(name)
+        expect(@$cardEl.find('.card__indicator__icon').attr('data-tip')).toBe(name)
+
+      @mixin_ctx.insertInDOM(@rowView)
+      expectName('Text')
+      sender = @row.get('bind::oc:external')
+      for [value, name] in [['contactdata', 'PII (Encrypted)'], ['signature', 'eConsent Signature'], ['', 'Text']]
+        @mixin_ctx.onOcCustomEvent({sender, value})
+        expectName(name)
+      return
+
+    it 'names the icon after the raw type when the type has no icon', ->
+      @mixin_ctx.model.set('typeId', 'range')
+      @mixin_ctx.insertInDOM(@rowView)
+      expect(@$cardEl.find('.card__header-icon').attr('aria-label')).toBe('range')
+
     it 'onOcCustomEvent with non-contactdata value removes "k-icon-lock"', ->
       # First set to contactdata so the lock class is present
       externalDetail = @row.get('bind::oc:external')
